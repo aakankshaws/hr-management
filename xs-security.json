@@ -1,0 +1,43 @@
+{
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.HR_Admin",
+      "description": "HR_Admin"
+    },
+    {
+      "name": "$XSAPPNAME.HR_Viewer",
+      "description": "HR_Viewer"
+    },
+    {
+      "name": "$XSAPPNAME.Employee",
+      "description": "Employee"
+    }
+  ],
+  "attributes": [],
+  "role-templates": [
+    {
+      "name": "HR_Admin",
+      "description": "generated",
+      "scope-references": [
+        "$XSAPPNAME.HR_Admin"
+      ],
+      "attribute-references": []
+    },
+    {
+      "name": "HR_Viewer",
+      "description": "generated",
+      "scope-references": [
+        "$XSAPPNAME.HR_Viewer"
+      ],
+      "attribute-references": []
+    },
+    {
+      "name": "Employee",
+      "description": "generated",
+      "scope-references": [
+        "$XSAPPNAME.Employee"
+      ],
+      "attribute-references": []
+    }
+  ]
+}

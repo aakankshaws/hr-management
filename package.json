@@ -1,0 +1,68 @@
+{
+  "name": "hr-management-system",
+  "version": "1.0.0",
+  "dependencies": {
+    "@cap-js/hana": "^2",
+    "@sap/cds": "^9",
+    "@sap/xssec": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2",
+    "@sap/cds-dk": "^9",
+    "cds-plugin-ui5": "^0.13.0"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-hrmanagement": "cds watch --open hr.hrmanagement/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-employees": "cds watch --open hr.employees/index.html?sap-ui-xx-viewCache=false --livereload false"
+  },
+  "private": true,
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/employees"
+  ],
+  "cds": {
+    "requires": {
+      "auth": {
+        "kind": "mocked",
+        "users": {
+          "alice": {
+            "password": "admin123",
+            "roles": [
+              "HR_Admin"
+            ]
+          },
+          "bob": {
+            "password": "emp123",
+            "roles": [
+              "Employee"
+            ]
+          },
+          "carol": {
+            "password": "view123",
+            "roles": [
+              "HR_Viewer"
+            ]
+          },
+          "*": false
+        }
+      },
+      "db": {
+        "kind": "sqlite",
+        "credentials": {
+          "url": ":memory:"
+        }
+      },
+      "[production]": {
+        "db": {
+          "kind": "hana"
+        },
+        "auth": {
+          "kind": "xsuaa"
+        }
+      }
+    }
+  }
+}
