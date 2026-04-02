@@ -1,23 +1,25 @@
 {
+  "xsappname": "hr-management-system",
+  "tenant-mode": "dedicated",
   "scopes": [
     {
       "name": "$XSAPPNAME.HR_Admin",
-      "description": "HR_Admin"
+      "description": "HR Administrator - Full Access"
     },
     {
       "name": "$XSAPPNAME.HR_Viewer",
-      "description": "HR_Viewer"
+      "description": "HR Viewer - Read Only Access"
     },
     {
       "name": "$XSAPPNAME.Employee",
-      "description": "Employee"
+      "description": "Employee - Own Records Only"
     }
   ],
   "attributes": [],
   "role-templates": [
     {
       "name": "HR_Admin",
-      "description": "generated",
+      "description": "HR Administrator with full access",
       "scope-references": [
         "$XSAPPNAME.HR_Admin"
       ],
@@ -25,7 +27,7 @@
     },
     {
       "name": "HR_Viewer",
-      "description": "generated",
+      "description": "Read-only HR viewer",
       "scope-references": [
         "$XSAPPNAME.HR_Viewer"
       ],
@@ -33,11 +35,41 @@
     },
     {
       "name": "Employee",
-      "description": "generated",
+      "description": "Regular employee access",
       "scope-references": [
         "$XSAPPNAME.Employee"
       ],
       "attribute-references": []
     }
-  ]
+  ],
+  "role-collections": [
+    {
+      "name": "HR_Admin_Collection",
+      "description": "Full HR admin access",
+      "role-template-references": [
+        "$XSAPPNAME.HR_Admin"
+      ]
+    },
+    {
+      "name": "HR_Viewer_Collection",
+      "description": "Read-only HR access",
+      "role-template-references": [
+        "$XSAPPNAME.HR_Viewer"
+      ]
+    },
+    {
+      "name": "Employee_Collection",
+      "description": "Employee self-service access",
+      "role-template-references": [
+        "$XSAPPNAME.Employee"
+      ]
+    }
+  ],
+  "oauth2-configuration": {
+    "redirect-uris": [
+      "https://*.hana.ondemand.com/**",
+      "https://*.cfapps.us10-001.hana.ondemand.com/**",
+      "http://localhost:5000/**"
+    ]
+  }
 }

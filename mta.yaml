@@ -71,19 +71,6 @@ resources:
             - "x509"
           redirect-uris:
             - https://*~{app-api/app-uri}/**
-        role-collections:
-          - name: 'HR_Admin (hr-management-system ${org}-${space})'
-            description: 'generated'
-            role-template-references:
-              - '$XSAPPNAME.HR_Admin'
-          - name: 'HR_Viewer (hr-management-system ${org}-${space})'
-            description: 'generated'
-            role-template-references:
-              - '$XSAPPNAME.HR_Viewer'
-          - name: 'Employee (hr-management-system ${org}-${space})'
-            description: 'generated'
-            role-template-references:
-              - '$XSAPPNAME.Employee'
     requires:
       - name: app-api
   - name: hr-management-system-db
